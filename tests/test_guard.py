@@ -86,7 +86,7 @@ def test_public_mode_rejects_weak_admin(monkeypatch):
 
 
 def test_vercel_settings(monkeypatch):
-    for k in ("TURSO_DATABASE_URL", "APP_SECRET", "MAIL_MODE", "ANTHROPIC_API_KEY"):
+    for k in ("TURSO_DATABASE_URL", "APP_SECRET", "MAIL_MODE", "ANTHROPIC_API_KEY", "GEMINI_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("VERCEL", "1")
     with pytest.raises(RuntimeError, match="TURSO"):

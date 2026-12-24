@@ -6,14 +6,14 @@ from fastapi.responses import HTMLResponse
 
 from app import schools, service
 from app.db import ROOT
-from app.settings import origin
+from app.settings import ai_notice, origin
 
 router = APIRouter()
 STATIC = ROOT / "app" / "static"
 
 
 def page(name: str, request: Request) -> HTMLResponse:
-    return HTMLResponse((STATIC / name).read_text("utf-8").replace("{{origin}}", escape(origin(request))))
+    return HTMLResponse((STATIC / name).read_text("utf-8").replace("{{origin}}", escape(origin(request))).replace("{{ai}}", escape(ai_notice())))
 
 
 @router.get("/")
@@ -24,6 +24,11 @@ def home(request: Request):
 @router.get("/schedule")
 def schedule(request: Request):
     return page("schedule.html", request)
+
+
+@router.get("/privacy")
+def privacy(request: Request):
+    return page("privacy.html", request)
 
 
 @router.get("/s/{school_id}")

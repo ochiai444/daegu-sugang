@@ -1,7 +1,8 @@
 """토큰 사용량과 비용 계산.
 
-단가는 2026-12 기준 Anthropic 직접 API 가격(USD / 100만 토큰)이다.
-변경 여부 확인: https://platform.claude.com/docs/en/about-claude/pricing
+단가는 2026-12 기준 직접 API 가격(USD / 100만 토큰)이다.
+변경 여부 확인: https://platform.claude.com/docs/en/about-claude/pricing, https://ai.google.dev/gemini-api/docs/pricing
+Gemini 무료 요금제에서는 실제로 청구되지 않지만, 하루 한도를 지키도록 유료 단가로 환산해 기록한다.
 """
 from dataclasses import dataclass
 
@@ -19,6 +20,11 @@ PRICES = {
     "claude-sonnet-5-6": Price(2.00, 10.00, 0.10, 2.50),
     # 프롬프트 10만 토큰 이하 단가. 이 챗봇의 요청은 수천 토큰 수준이다.
     "claude-haiku-5-5": Price(0.10, 0.50, 0.01, 0.125),
+    "gemini-helium": Price(1.50, 7.50, 0.075, 0),
+    "gemini-4-hydrogen": Price(1.50, 7.50, 0.075, 0),
+    "gemini-3.6-flash": Price(1.50, 7.50, 0.075, 0),
+    "gemini-3.5-flash-lite": Price(0.30, 2.50, 0.03, 0),
+    "gemini-3.1-flash-lite": Price(0.25, 1.50, 0.025, 0),
 }
 
 

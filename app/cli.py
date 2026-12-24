@@ -7,6 +7,7 @@ from uuid import uuid4
 import anthropic
 
 from app import schools, service
+from app.gemini import GeminiError
 
 FORWARDED = {"import": "학교 규정 CSV 가져오기", "eval": "골든셋 평가", "cost": "월 토큰 비용 추정"}
 
@@ -23,7 +24,7 @@ def answer(session: str, school: dict, question: str, as_json: bool) -> bool:
     try:
         _, r = service.respond(session, school, question)
     # 로그인 정보가 없으면 SDK가 TypeError를 낸다
-    except (anthropic.AnthropicError, json.JSONDecodeError, TypeError) as e:
+    except (anthropic.AnthropicError, GeminiError, json.JSONDecodeError, TypeError) as e:
         print(api_error(e), file=sys.stderr)
         return False
     if as_json:
@@ -177,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p = argparse.ArgumentParser(prog="sugang", description=__doc__)
     sub = p.add_subparsers(required=True, metavar="명령")
-    c = sub.add_parser("ask", help="Claude에게 질문 (API 과금). 질문을 생략하면 대화 모드")
+    c = sub.add_parser("ask", help="AI 챗봇에게 질문 (API 사용). 질문을 생략하면 대화 모드")
     c.add_argument("-s", "--school", type=school, required=True, help="학교 이름이나 줄임말")
     c.add_argument("question", nargs="*")
     c.add_argument("--json", action="store_true")

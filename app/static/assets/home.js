@@ -122,7 +122,7 @@ async function route() {
   $('schoolInfo').textContent = count(school) ? `공식 안내에서 확인한 규정 ${count(school)}건으로 막힌 이유를 찾아드립니다.` : '이 학교의 규정은 아직 확인하지 못했습니다. 막힌 곳을 누르면 학교에 보낼 문의글을 만들어 드립니다.';
   $('home').href = school.url; $('applyUrl').href = school.apply_url; $('applyUrl').hidden = !school.apply_url; $('q').value = ''; $('search').hidden = !count(school);
   drawDue(); $('boardLink').href = `/board#${school.id}`; $('rSchool').value = school.id; $('chatTitle').textContent = `${school.name} 챗봇`;
-  $('log').replaceChildren(el('div', {className: 'msg', textContent: '수강신청이 어디서 막혔는지 적어주세요. 학번이나 전화번호는 입력하지 마세요.'}));
+  $('log').replaceChildren(el('div', {className: 'msg', textContent: '수강신청이 어디서 막혔는지 적어주세요. AI가 답하므로 틀릴 수 있으니 출처를 꼭 확인하세요. 이름, 학번, 전화번호는 적지 마세요.'}));
   rules = []; drawGrid(); scrollTo(0, 0); $('schoolName').focus({preventScroll: true});
   const mine = school; loading = api(`/api/schools/${mine.id}/rules`).then(r => { if (school === mine) rules = r; }); loading.catch(() => {}); drawTools();
   const name = Object.keys(slugs).find(k => slugs[k] === slug); if (name) pick(name);
@@ -137,7 +137,7 @@ $('chat').onclick = e => { if (e.target === $('chat')) $('chat').close(); };
 $('ask').onsubmit = async e => {
   e.preventDefault(); const text = $('say').value.trim(), send = $('ask').querySelector('button'), id = school.id; if (!text || send.disabled) return;
   $('say').value = ''; send.disabled = true; say('me', text); const m = say('', '규정을 찾고 있습니다…');
-  try { const r = await api('/api/chat', {session_id: session, school: id, question: text}); m.textContent = r.answer; if (r.sources.length) m.append(cite(r.sources)); }
+  try { const r = await api('/api/chat', {session_id: session, school: id, question: text}); m.textContent = r.answer; if (r.sources.length) m.append(el('details', {}, el('summary', {textContent: '근거가 된 규정 원문'}), ...r.sources.map(s => el('p', {textContent: `${s.question}\n${s.answer}`}))), cite(r.sources)); }
   catch (x) {
     const near = await api('/api/search', {school: id, query: text}).catch(() => []);
     m.textContent = near.length ? `${x.message} 대신 가까운 규정을 보여드립니다.` : `${x.message} 급하면 학교에 직접 확인해 주세요.`;
@@ -157,7 +157,7 @@ $('form').onsubmit = async e => {
   b.disabled = false;
 };
 try {
-  const d = await api('/api/schools'); all = d.schools; symptoms = d.symptoms; slugs = d.slugs; chatOn = d.chat; $('site').textContent = d.name;
+  const d = await api('/api/schools'); all = d.schools; symptoms = d.symptoms; slugs = d.slugs; chatOn = d.chat; $('ai').textContent = d.ai; $('site').textContent = d.name;
   for (const s of all) $('rSchool').append(el('option', {value: s.id, textContent: s.name}));
   const me = await initAuth(all, u => { location.hash = u.school; });
   if (me) $('boardLink').href = `/board#${me.school}`;

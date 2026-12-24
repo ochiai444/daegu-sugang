@@ -51,6 +51,7 @@ def web(tmp_path, monkeypatch):
     monkeypatch.setenv("ADMIN_PASSWORD", "pw")
     monkeypatch.delenv("ADMIN_USER", raising=False)
     monkeypatch.delenv("MAIL_MODE", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     db.replace_records(RECORDS)
     clear_limits()
     return TestClient(main.app)

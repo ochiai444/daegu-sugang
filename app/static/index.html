@@ -51,7 +51,7 @@
   #chat { position:fixed; inset:0 0 0 auto; width:min(460px,100vw); height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; color:var(--ink); } #chat::backdrop { background:#141a2e80; }
   .chat { height:100%; display:flex; flex-direction:column; } .chat > div:first-child { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 14px 14px 20px; background:var(--blue); color:#fff; } .chat h2 { font-size:19px; } .chat h2 + p { font-size:14px; color:#dfe5ff; }
   .close { min-width:52px; min-height:44px; border:0; border-radius:8px; background:var(--deep); color:#fff; }
-  #log { flex:1; overflow-y:auto; padding:20px 16px; background:var(--soft); } .msg { width:fit-content; max-width:90%; margin:0 0 14px; padding:11px 15px; border-radius:4px 14px 14px 14px; background:#fff; } .me { margin-left:auto; border-radius:14px 14px 4px 14px; background:var(--blue); color:#fff; } .msg .note { margin-top:10px; padding-top:8px; border-top:1px solid var(--line); } .msg .note a { display:block; padding:5px 0; color:var(--blue); }
+  #log { flex:1; overflow-y:auto; padding:20px 16px; background:var(--soft); } .msg { width:fit-content; max-width:90%; margin:0 0 14px; padding:11px 15px; border-radius:4px 14px 14px 14px; background:#fff; } .me { margin-left:auto; border-radius:14px 14px 4px 14px; background:var(--blue); color:#fff; } .msg .note { margin-top:10px; padding-top:8px; border-top:1px solid var(--line); } .msg details { margin-top:10px; } .msg summary { min-height:32px; cursor:pointer; font-weight:700; } .msg details p { margin-top:8px; font-size:15px; white-space:pre-line; } .msg .note a { display:block; padding:5px 0; color:var(--blue); }
   .chat form { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); } .chat form input { flex:1; min-height:48px; padding:0 13px; border:1px solid #9ba2b5; border-radius:8px; }
 
   @media (max-width:900px) { .hero,.result,.report,.prep { grid-template-columns:minmax(0,1fr); } .hero { min-height:0; } }
@@ -101,7 +101,7 @@
 <footer class="band"><span>학교 공식 사이트가 아닙니다. 규정은 바뀔 수 있으니 신청 전에 출처와 최신 학사공지를 확인하세요.</span><span><a href="/privacy">개인정보 안내</a>&nbsp;&nbsp; <a href="/admin">운영자</a></span></footer>
 <button class="btn" id="fab" hidden>챗봇에게 묻기</button>
 <dialog id="chat" aria-labelledby="chatTitle"><div class="chat">
-  <div><div><h2 id="chatTitle">챗봇</h2><p>질문은 AI 답변을 위해 Claude API로 전송됩니다</p></div><button class="close" id="close">닫기</button></div>
+  <div><div><h2 id="chatTitle">챗봇</h2><p>질문은 <span id="ai">AI 서비스</span>로 전송됩니다. <a href="/privacy" target="_blank" rel="noopener">안내</a></p></div><button class="close" id="close">닫기</button></div>
   <div id="log" aria-live="polite"></div>
   <form id="ask"><input id="say" aria-label="챗봇에게 질문" placeholder="막힌 상황을 적어주세요" maxlength="1000" autocomplete="off" required><button class="btn">보내기</button></form>
 </div></dialog>

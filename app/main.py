@@ -15,9 +15,9 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app import board, chatbot, db, guard, notify, pages, schools, service, tools, watch
+from app import board, chatbot, db, gemini, guard, notify, pages, schools, service, tools, watch
 from app.community import router, school_or_404
-from app.settings import chat_ready, on_vercel
+from app.settings import ai_provider, chat_ready, on_vercel
 from scripts.import_records import sync
 
 log = logging.getLogger("uvicorn.error")
@@ -98,7 +98,7 @@ class ReplyIn(BaseModel):
 
 @app.get("/api/schools")
 def school_list():
-    return {"name": os.environ.get("SITE_NAME", "대구경북 수강신청 길잡이"), "symptoms": schools.SYMPTOMS, "slugs": schools.SLUGS, "chat": chat_ready(),
+    return {"name": os.environ.get("SITE_NAME", "대구경북 수강신청 길잡이"), "symptoms": schools.SYMPTOMS, "slugs": schools.SLUGS, "chat": chat_ready(), "ai": "Google Gemini" if ai_provider() == "gemini" else "Anthropic Claude",
             "schools": service.school_list()}
 
 
@@ -160,6 +160,11 @@ def chat(body: ChatIn):
         raise HTTPException(503, "챗봇 설정에 문제가 있습니다.")
     except anthropic.RateLimitError:
         raise HTTPException(503, "문의가 많아 답변이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.")
+    except gemini.GeminiError as e:
+        log.error("%s", e)
+        if e.status == 429:
+            raise HTTPException(503, "문의가 많아 답변이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.")
+        raise HTTPException(502, "답변을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.")
     except (anthropic.AnthropicError, json.JSONDecodeError):
         log.exception("Claude API 호출 실패")
         raise HTTPException(502, "답변을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.")
@@ -197,11 +202,6 @@ def cron(authorization: Annotated[str, Header()] = ""):
 @app.get("/board")
 def board_page():
     return FileResponse(STATIC / "board.html")
-
-
-@app.get("/privacy")
-def privacy_page():
-    return FileResponse(STATIC / "privacy.html")
 
 
 @app.get("/admin", dependencies=[Depends(admin)])

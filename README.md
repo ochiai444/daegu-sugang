@@ -22,13 +22,13 @@ uv run sugang serve
 
 학생 화면은 http://127.0.0.1:8000, 운영자 화면은 http://127.0.0.1:8000/admin 입니다. `ADMIN_USER`를 설정하지 않으면 아이디는 검사하지 않습니다.
 
-학교 선택, 막힌 곳 찾기, 검색은 무료입니다. 챗봇만 Claude API를 쓰므로 로그인과 크레딧이 필요합니다. 크레딧이 없으면 챗봇은 가까운 규정을 대신 보여줍니다.
+학교 선택, 막힌 곳 찾기, 검색은 무료입니다. 챗봇만 AI API를 씁니다. Google AI Studio에서 만든 `GEMINI_API_KEY`를 설정하면 Gemini, 없으면 Claude를 씁니다. 쓸 수 없으면 챗봇은 가까운 규정을 대신 보여줍니다.
 
 ```powershell
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
-환경변수: `CHAT_DAILY_USD`(챗봇 하루 비용 한도, 기본 1달러), `SITE_NAME`(사이트 이름), `CHATBOT_MODEL`(기본 `claude-opus-5-6`), `CHATBOT_MODE=demo`(API 없이 화면 확인)
+환경변수: `CHAT_DAILY_USD`(챗봇 하루 비용 한도, 기본 1달러), `SITE_NAME`(사이트 이름), `CHATBOT_MODEL`(기본 Gemini는 `gemini-3.5-flash-lite`, Claude는 `claude-opus-5-6`), `CHATBOT_MODE=demo`(API 없이 화면 확인)
 
 ## CLI, MCP, Skill
 
@@ -108,7 +108,8 @@ Vercel에서는 파일에 저장할 수 없어 DB는 [Turso](https://turso.tech)
 | `ADMIN_USER`, `ADMIN_PASSWORD` | 예 | 비밀번호는 8자 이상. 짧으면 운영자 화면이 열리지 않음 |
 | `MAIL_MODE=smtp`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | 아니요 | 없으면 게시판은 읽기만 됨 |
 | `ADMIN_EMAIL` | 아니요 | 새 제보, 신고, 규정 변경이 있으면 하루 한 번 알림을 받을 주소. 메일 설정이 필요함 |
-| `ANTHROPIC_API_KEY` | 아니요 | 없으면 챗봇 버튼이 숨겨짐 |
+| `GEMINI_API_KEY` 또는 `ANTHROPIC_API_KEY` | 아니요 | 둘 다 없으면 챗봇 버튼이 숨겨짐. 둘 다 있으면 Gemini를 씀(`LLM_PROVIDER=claude`로 변경) |
+| `GEMINI_PAID=1` | 아니요 | Gemini 유료 요금제를 쓸 때 설정. 개인정보 안내 문구가 바뀜 |
 
 임의 문자열 만들기: `python -c "import secrets; print(secrets.token_hex(32))"`
 
