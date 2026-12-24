@@ -4,10 +4,11 @@
 학교 공식 서비스가 아닙니다.
 
 - 사이트: https://daegu-sugang.vercel.app
-- 데모 영상: https://github.com/ochiai444/daegu-sugang/releases/download/showcase-demo/demo.webm
+- 데모 영상(62초, 챗봇 포함): https://github.com/ochiai444/daegu-sugang/releases/download/showcase-demo/demo.webm
 - 발표자료: [slides.html](slides.html)을 내려받아 브라우저로 엽니다. ←/→로 넘기고 N으로 대본을 봅니다.
 
 - 4년제 22곳 중 21곳은 공식 안내에서 확인한 규정이 있고, 모든 규정에 출처 링크가 붙어 있습니다.
+- AI 챗봇(Google Gemini)은 고른 학교의 규정만 근거로 답하고, 근거가 된 규정 원문과 출처를 함께 보여줍니다. AI라서 틀릴 수 있으니 원문을 확인하세요.
 - 규정을 확인하지 못한 학교와 항목은 추측하지 않고 홈페이지와 학교에 보낼 문의글을 안내합니다.
 
 ## 실행 (PowerShell)
@@ -80,6 +81,17 @@ uv run sugang cost --per-month 10000 --input 1500 --cached 1200 --output 400
 
 골든셋(`eval/golden.jsonl`) 한 줄은 학교, 질문, 기대 처리(`status`), 정답 분류(`category`), 답변에 있어야 할 사실(`facts`)입니다. 41문항이라 몇 % 차이는 우연일 수 있으니 출력되는 95% 구간을 함께 보세요.
 
+2026-12-24 결과:
+
+| 대상 | 결과 | 채점 방법 |
+|---|---|---|
+| 규정 검색 | 36 / 36 | 맞는 분류가 상위 3개 안에 있는지 자동 확인 |
+| 챗봇 답변(`gemini-3.5-flash-lite`) | 40 / 41 | Claude로 답변을 규정과 하나씩 대조 |
+
+틀린 1개는 규정에 없는 예외를 덧붙인 답변이었습니다. 그 뒤 지시문을 고쳐 해당 문항을 포함한 10문항만 다시 확인했습니다. 문항은 직접 만든 것이라 실제 학생 질문에서는 결과가 낮아질 수 있습니다.
+
+Gemini 무료 요금제에는 사용량 제한이 있고, 질문과 답변이 Google의 서비스 개선에 쓰일 수 있습니다. 붐비면 예비 모델(`gemini-3.1-flash-lite`)로 답합니다.
+
 ## 보호 장치
 
 | 항목 | 기준 | 위치 |
@@ -115,7 +127,7 @@ Vercel에서는 파일에 저장할 수 없어 DB는 [Turso](https://turso.tech)
 
 3. DB를 확인합니다: `uv run --env-file .env.production sugang db-check`
 4. `vercel link`로 프로젝트를 만들고, 같은 값을 Vercel 프로젝트 설정의 Environment Variables(Production)에 넣습니다.
-5. `vercel deploy --prod`로 배포합니다. **새 프로젝트의 첫 배포는 `--prod`가 없어도 바로 공개됩니다.**
+5. `vercel deploy --prod`로 배포합니다. GitHub 저장소를 연결했다면 `master`에 올릴 때마다 자동으로 배포됩니다. **새 프로젝트의 첫 배포는 `--prod`가 없어도 바로 공개됩니다.**
 
 학교 규정과 일정은 CSV를 고치고 다시 배포하면 자동으로 반영됩니다. 회원 관리 명령은 `uv run --env-file .env.production sugang verify-user "경북대 1234"`처럼 실행합니다.
 
