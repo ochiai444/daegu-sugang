@@ -3,6 +3,10 @@
 대구·경북 4년제 대학생이 자기 학교를 고르면, 그 학교의 공식 규정으로 수강신청이 막힌 이유와 해결 방법을 찾아줍니다.
 학교 공식 서비스가 아닙니다.
 
+- 사이트: https://daegu-sugang.vercel.app
+- 데모 영상: https://github.com/ochiai444/daegu-sugang/releases/download/showcase-demo/demo.webm
+- 발표자료: [slides.html](slides.html)을 내려받아 브라우저로 엽니다. ←/→로 넘기고 N으로 대본을 봅니다.
+
 - 4년제 22곳 중 21곳은 공식 안내에서 확인한 규정이 있고, 모든 규정에 출처 링크가 붙어 있습니다.
 - 규정을 확인하지 못한 학교와 항목은 추측하지 않고 홈페이지와 학교에 보낼 문의글을 안내합니다.
 

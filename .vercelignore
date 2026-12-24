@@ -11,3 +11,4 @@ data/secret.key
 __pycache__
 eval/results
 tests
+slides.html
