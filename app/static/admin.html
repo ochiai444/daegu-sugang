@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>길잡이 운영</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .band { padding-block:32px; } .head { background:var(--blue); color:#fff; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:8px 24px; } h1 { font-size:28px; font-weight:800; } .head a { padding:8px 0; } .head p { color:#dfe5ff; }
+  dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:20px; margin:0; background:var(--ink); color:#fff; padding-block:22px; } dt { font-size:14px; color:#c6cbdc; } dd { margin:0; font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .tabs { display:flex; gap:8px; margin:16px 0 20px; } .tabs button { min-height:44px; padding:6px 16px; border:1px solid #b9bfce; border-radius:8px; background:#fff; } .tabs [aria-pressed=true] { background:var(--ink); color:#fff; font-weight:700; }
+  article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px 36px; padding:22px 0; border-top:1px solid var(--line); } article p { margin-top:10px; } .meta { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .bot { padding:12px 14px; background:var(--soft); border-radius:8px; font-size:15px; } textarea { width:100%; padding:11px 13px; border:1px solid #9ba2b5; border-radius:8px; } textarea { min-height:110px; resize:vertical; } .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:10px; }
+  .diff p { margin-top:6px; font-size:15px; } .diff .new { color:#0b5d2a; } .diff .old { color:var(--red); text-decoration:line-through; }
+  .scroll { overflow-x:auto; margin-top:16px; } table { border-collapse:collapse; width:100%; min-width:860px; font-size:15px; } th,td { padding:11px 8px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); } th { border-top:2px solid var(--ink); white-space:nowrap; } .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; } td:nth-child(4) { white-space:nowrap; }
+  @media (max-width:760px) { article { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<header class="band head"><div><h1>길잡이 운영</h1><p id="mode"></p></div><a href="/">학생 화면 보기</a></header>
+<dl class="band" id="stats"></dl>
+<main>
+<section class="band"><h2>규정 요청과 제보</h2><div class="tabs"><button id="wait" aria-pressed="true">답변 대기</button><button id="done" aria-pressed="false">답변 완료</button></div><div id="items"></div></section>
+<section class="band"><h2>신고된 글</h2><div id="reported"></div></section>
+<section class="band"><h2>출처 페이지 변경</h2><p class="note" id="watchInfo"></p><div id="sources"></div></section>
+<section class="band"><h2>답변 평가</h2><div class="scroll"><table><thead><tr><th>학교</th><th>분류</th><th>질문</th><th class="num">해결됨</th><th class="num">해결 안 됨</th></tr></thead><tbody id="feedback"></tbody></table></div></section>
+<section class="band"><h2>최근 챗봇 대화 50건</h2><div class="scroll"><table><thead><tr><th>학교</th><th>질문</th><th>답변</th><th>처리</th><th class="num">입력 토큰</th><th class="num">캐시 읽기</th><th class="num">출력 토큰</th><th class="num">비용</th></tr></thead><tbody id="turns"></tbody></table></div></section>
+</main>
+<script type="module" src="/assets/admin.js"></script>
+</body>
+</html>

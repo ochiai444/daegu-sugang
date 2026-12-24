@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대구경북 수강신청 길잡이</title>
+<meta name="description" content="학교를 고르면 그 학교 규정으로 수강신청이 막힌 이유와 해결 방법을 찾아드립니다.">
+<meta property="og:title" content="수강신청, 어디서 막혔나요?">
+<meta property="og:description" content="대구·경북 4년제 대학의 수강신청 규정과 일정을 학교별로 찾아보세요. 학생이 만든 비공식 안내입니다.">
+<meta property="og:image" content="{{origin}}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:clamp(28px,5vw,72px); align-items:center; min-height:min(640px,calc(100dvh - 68px)); background:var(--blue); color:#fff; padding-block:clamp(32px,4vw,56px); }
+  h1 { font-size:clamp(33px,4.4vw,52px); line-height:1.18; font-weight:800; letter-spacing:-.035em; } .hero p { margin:16px 0 26px; font-size:17px; color:#dfe5ff; }
+  .search { display:flex; padding:6px; border-radius:12px; background:#fff; } .search input { flex:1; min-height:52px; padding:0 14px; border:0; background:none; color:var(--ink); font-size:17px; border-radius:8px; } .search .btn { min-height:52px; background:var(--ink); }
+  .links { display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:16px; } .links :is(a,button) { padding:9px 0; border:0; background:none; color:#fff; font-size:15px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#9fb1ff; }
+
+  .due { display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 18px; align-items:center; margin:0 0 22px; padding:14px 18px; border-radius:12px; background:var(--yellow); color:var(--ink); } .due strong { grid-row:1/3; font-size:clamp(30px,3.6vw,42px); line-height:1; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; } .due b { font-size:17px; } .due span { font-size:15px; } .hero .plan { margin:-10px 0 20px; font-size:15px; } .plan a { padding:6px 0; }
+  .past { margin:0 0 22px; padding:14px 18px; border:1.5px dashed #9fb1ff; border-radius:12px; font-size:15px; } .past b { display:block; font-size:17px; } .past ul { margin:8px 0; padding-left:18px; } .past a { display:inline-block; padding:6px 0; } .hero .past p { margin:4px 0 0; font-size:15px; }
+  .solved { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; font-size:15px; } .solved button { min-height:42px; padding:6px 14px; border:1px solid #9ba2b5; border-radius:8px; background:#fff; } .solved button:hover { background:var(--soft); }
+
+  .sheet { padding:16px; border-radius:14px; background:#fff; color:var(--ink); box-shadow:14px 14px 0 var(--deep); }
+  .sheet h2 { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 12px; padding:0 4px 12px; font-size:18px; } .sheet h2 span { color:var(--sub); font-weight:400; font-size:14px; letter-spacing:0; }
+  #schools { height:clamp(330px,52vh,460px); overflow-y:auto; border-top:1px solid var(--line); } #schools h3 { position:sticky; top:0; padding:12px 4px 6px; background:#fff; font-size:14px; color:var(--sub); }
+  #schools ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } #schools button { width:100%; height:100%; min-height:58px; padding:9px 13px; border:1px solid var(--line); border-radius:8px; background:#fff; text-align:left; font-weight:700; line-height:1.35; } #schools button:hover { border-color:var(--blue); background:var(--soft); } #schools small { display:block; font-size:13px; font-weight:400; color:var(--sub); } #schools .on { border-left:6px solid var(--yellow); }
+
+  .grid { display:grid; grid-template-columns:30px repeat(5,minmax(0,1fr)); grid-template-rows:28px repeat(7,minmax(54px,1fr)); border-top:1px solid var(--line); }
+  .grid i { border-bottom:1px solid var(--line); border-left:1px solid var(--line); } .grid b { font-size:13px; font-weight:600; color:var(--sub); text-align:center; align-self:center; } .grid .h { align-self:start; padding-top:2px; }
+  .slot { display:flex; flex-direction:column; align-items:flex-start; margin:1px 0 0 1px; padding:8px 9px; border:0; border-radius:3px; background:var(--c); text-align:left; line-height:1.3; font-size:15px; font-weight:700; color:var(--ink); transition:transform .15s; } .slot small { margin-top:2px; font-size:13px; font-weight:500; } .slot:hover { transform:translateY(-3px); } .slot[aria-pressed=true] { box-shadow:inset 0 0 0 3px var(--ink); }
+  .slot.none { background:repeating-linear-gradient(135deg,#f4f5f9 0 7px,#e6e8f0 7px 14px); color:var(--sub); }
+
+  .result { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:start; }
+  .result h2 { margin-bottom:20px; } article { padding:22px 0; border-top:1px solid var(--line); } article:first-child { border-top:2px solid var(--ink); } article h3 { margin:8px 0; font-size:19px; line-height:1.4; } article p { max-width:64ch; } .src { display:flex; flex-wrap:wrap; gap:0 16px; align-items:center; margin-top:10px; font-size:14px; color:var(--sub); } .src a { padding:9px 0; color:var(--blue); font-weight:700; }
+  .paper { padding:24px; border-radius:14px; background:var(--yellow); } .paper h3 { font-size:20px; } .paper p { margin:6px 0 14px; } .paper textarea { width:100%; min-height:270px; padding:13px; border:0; border-radius:8px; background:#fff; resize:vertical; } .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center; } .paper .btn { background:var(--ink); } .paper a { padding:10px 0; font-weight:700; }
+
+  .head2 { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 16px; margin-bottom:18px; } .head2 h2 { margin:0; } .head2 .btn { min-height:42px; padding:6px 16px; font-size:15px; } #done { font-weight:700; color:var(--blue); }
+  .prep { background:var(--soft); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:clamp(36px,6vw,80px); align-items:start; } .prep > div:first-child > h2 { margin-bottom:18px; } .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; } .tick { display:flex; gap:10px; align-items:center; min-height:44px; cursor:pointer; } .tick input { width:21px; height:21px; flex:none; margin:0; accent-color:var(--blue); } #credits .btn { margin-top:12px; }
+  #cResult:not(:empty) { margin-top:20px; padding:18px 20px; border-radius:12px; background:var(--ink); color:#fff; } #cResult strong { display:block; font-size:40px; line-height:1.15; font-weight:800; } #cResult p { margin-top:6px; color:#dfe5ff; } #cNote { margin-top:14px; }
+  #checks h3 { margin:18px 0 4px; font-size:16px; } #checks h3:first-child { margin-top:0; } #checks .tick { align-items:flex-start; padding:10px 0; border-top:1px solid var(--line); } #checks .tick input { margin-top:3px; } #checks .tick:has(:checked) span { color:var(--sub); text-decoration:line-through; } #checks a { display:inline-block; margin-left:8px; font-size:14px; color:var(--blue); } .prep .note { margin-top:14px; }
+  .cal { display:flex; flex-wrap:wrap; gap:4px 20px; margin:-12px 0 18px; } .cal a { padding:9px 0; font-size:15px; text-underline-offset:4px; }
+
+  .report { background:var(--ink); color:#fff; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(28px,6vw,88px); } .report > div > p { margin-top:14px; color:#c6cbdc; } .card { padding:clamp(20px,3vw,32px); border-radius:14px; background:#fff; color:var(--ink); } .card textarea { min-height:110px; resize:vertical; }
+  #mine { margin-top:26px; } #mine div { padding:12px 0; border-top:1px solid #4a5270; } #mine p { margin-top:6px; color:#c6cbdc; }
+  footer.band { background:var(--soft); padding-block:30px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 32px; font-size:14.5px; color:var(--sub); } footer a { padding:8px 0; }
+
+  #fab { position:fixed; right:max(18px,env(safe-area-inset-right)); bottom:18px; z-index:6; min-height:56px; padding:0 24px; border-radius:28px; background:var(--ink); box-shadow:0 0 0 3px #fff; }
+  #chat { position:fixed; inset:0 0 0 auto; width:min(460px,100vw); height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; color:var(--ink); } #chat::backdrop { background:#141a2e80; }
+  .chat { height:100%; display:flex; flex-direction:column; } .chat > div:first-child { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 14px 14px 20px; background:var(--blue); color:#fff; } .chat h2 { font-size:19px; } .chat h2 + p { font-size:14px; color:#dfe5ff; }
+  .close { min-width:52px; min-height:44px; border:0; border-radius:8px; background:var(--deep); color:#fff; }
+  #log { flex:1; overflow-y:auto; padding:20px 16px; background:var(--soft); } .msg { width:fit-content; max-width:90%; margin:0 0 14px; padding:11px 15px; border-radius:4px 14px 14px 14px; background:#fff; } .me { margin-left:auto; border-radius:14px 14px 4px 14px; background:var(--blue); color:#fff; } .msg .note { margin-top:10px; padding-top:8px; border-top:1px solid var(--line); } .msg .note a { display:block; padding:5px 0; color:var(--blue); }
+  .chat form { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); } .chat form input { flex:1; min-height:48px; padding:0 13px; border:1px solid #9ba2b5; border-radius:8px; }
+
+  @media (max-width:900px) { .hero,.result,.report,.prep { grid-template-columns:minmax(0,1fr); } .hero { min-height:0; } }
+  @media (max-width:640px) { .sheet { padding:12px 10px; box-shadow:7px 7px 0 var(--deep); } .grid { grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:26px repeat(7,52px); } .grid .h,.grid .corner { display:none; } .slot { padding:6px 4px; font-size:13px; letter-spacing:-.06em; } .slot small { letter-spacing:-.04em; } #schools button { padding:8px 10px; font-size:15px; } }
+</style>
+</head>
+<body>
+<header class="top-bar"><a class="brand" href="#"><img src="/assets/icon.svg" alt=""><span id="site">대구경북 수강신청 길잡이</span></a><a href="/schedule">전체 일정</a><a id="boardLink" href="/board">게시판</a><div id="account"></div></header>
+<main>
+<section class="band hero" id="pick">
+  <div><h1>수강신청,<br>어디서<br>막혔나요?</h1><p>학교를 고르면 그 학교 규정으로 막힌 이유와 해결 방법을 찾아드립니다.</p>
+    <div class="search"><input id="filter" type="search" aria-label="학교 찾기" placeholder="학교 이름이나 줄임말" autocomplete="off"></div></div>
+  <div class="sheet"><h2>우리 학교 선택 (4년제) <span id="total" role="status"></span></h2><div id="schools"></div></div>
+</section>
+<section class="band hero" id="school" hidden>
+  <div><h1 id="schoolName" tabindex="-1"></h1><p id="schoolInfo"></p><div id="due"></div>
+    <form class="search" id="search" role="search"><input id="q" type="search" aria-label="막힌 상황 검색" placeholder="예: 자리가 없대요" maxlength="1000" autocomplete="off" required><button class="btn">찾기</button></form>
+    <div class="links"><button id="change">학교 바꾸기</button><a id="home" target="_blank" rel="noopener">학교 홈페이지</a><a id="applyUrl" target="_blank" rel="noopener">수강신청 사이트</a></div></div>
+  <div class="sheet"><h2>어디서 막혔나요? <span>빗금은 규정을 확인하지 못한 항목입니다</span></h2><div class="grid" id="grid"></div></div>
+</section>
+<section class="band result" id="result" hidden>
+  <div><div class="head2"><h2 id="title" tabindex="-1"></h2><button class="btn line" id="share">링크 공유</button></div><div id="answers"></div></div>
+  <div class="paper"><h3>그래도 안 풀리면 학교에 물어보세요</h3><p>빈칸을 채워 학과 사무실이나 담당 부서에 보내세요.</p><textarea id="draft" aria-label="학교에 보낼 문의글"></textarea>
+    <div class="row"><button class="btn" id="copy">문의글 복사</button><span id="contact"></span></div></div>
+</section>
+<section class="band prep" id="prep" hidden>
+  <div><h2>내 최대 학점 계산</h2><form id="credits">
+      <label class="field">학과 또는 졸업학점<select id="cGroup"></select></label>
+      <div class="two"><label class="field">직전 학기 평점<input id="cGpa" type="number" step="0.01" min="0" max="4.5" inputmode="decimal" placeholder="예: 3.85"></label>
+      <label class="field">직전 학기 이수학점<input id="cEarned" type="number" min="0" max="30" inputmode="numeric" placeholder="예: 18"></label></div>
+      <label class="tick"><input type="checkbox" id="cF"> 직전 학기에 F가 있어요</label><label class="tick"><input type="checkbox" id="cWarn"> 학사경고를 받았어요</label>
+      <button class="btn">계산하기</button></form>
+    <div id="cResult" role="status"></div><p class="note" id="cNote"></p></div>
+  <div><div class="head2"><h2>수강신청 체크리스트</h2><span id="done" role="status"></span></div><div id="checks"></div><p class="note">체크한 내용은 이 브라우저에만 저장됩니다.</p></div>
+</section>
+<section class="band report" id="report">
+  <div><h2>우리 학교 정보가<br>없거나 다른가요?</h2><p>공식 안내 주소를 함께 알려주시면 확인한 뒤 추가합니다. 답변은 이 브라우저에서 볼 수 있습니다.</p><div id="mine"></div></div>
+  <form class="card" id="form">
+    <label class="field">학교<select id="rSchool" required><option value="">선택하세요</option></select></label>
+    <label class="field">종류<select id="rCat"><option>규정 추가 요청</option><option>틀린 정보 제보</option><option>기타</option></select></label>
+    <label class="field">내용<textarea id="rBody" required minlength="5" maxlength="3000" placeholder="어떤 규정이 필요한지, 또는 무엇이 다른지 적어주세요."></textarea></label>
+    <p class="note">학번, 전화번호, 이름은 적지 마세요.</p><p id="rMsg" role="status"></p>
+    <button class="btn">제보하기</button>
+  </form>
+</section>
+</main>
+<footer class="band"><span>학교 공식 사이트가 아닙니다. 규정은 바뀔 수 있으니 신청 전에 출처와 최신 학사공지를 확인하세요.</span><span><a href="/privacy">개인정보 안내</a>&nbsp;&nbsp; <a href="/admin">운영자</a></span></footer>
+<button class="btn" id="fab" hidden>챗봇에게 묻기</button>
+<dialog id="chat" aria-labelledby="chatTitle"><div class="chat">
+  <div><div><h2 id="chatTitle">챗봇</h2><p>질문은 AI 답변을 위해 Claude API로 전송됩니다</p></div><button class="close" id="close">닫기</button></div>
+  <div id="log" aria-live="polite"></div>
+  <form id="ask"><input id="say" aria-label="챗봇에게 질문" placeholder="막힌 상황을 적어주세요" maxlength="1000" autocomplete="off" required><button class="btn">보내기</button></form>
+</div></dialog>
+<script type="module" src="/assets/home.js"></script>
+</body>
+</html>

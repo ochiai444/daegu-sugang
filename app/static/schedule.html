@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대구경북 대학 수강신청 일정</title>
+<meta name="description" content="대구·경북 4년제 대학의 수강신청 날짜를 한눈에 봅니다.">
+<meta property="og:title" content="대구경북 대학 수강신청 일정">
+<meta property="og:description" content="우리 학교 수강신청은 며칠 남았을까요? 22개 대학의 날짜를 한눈에 보세요.">
+<meta property="og:image" content="{{origin}}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .head { background:var(--blue); color:#fff; padding-block:36px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:18px 32px; } h1 { font-size:clamp(28px,4vw,42px); line-height:1.2; font-weight:800; letter-spacing:-.03em; } .head p { margin-top:8px; color:#dfe5ff; } .head .btn { background:var(--yellow); color:var(--ink); }
+  main.band { padding-block:36px 64px; } main h2 { margin:0 0 6px; } section + section { margin-top:56px; }
+  .axis,.row { display:grid; grid-template-columns:250px minmax(0,1fr); gap:0 24px; } .axis { margin-top:20px; border-bottom:2px solid var(--ink); } .axis div { position:relative; height:28px; grid-column:2; } .axis span { position:absolute; font-size:14px; font-weight:700; padding-left:6px; border-left:1px solid #b9bfce; height:28px; }
+  .row { padding:15px 0; border-bottom:1px solid var(--line); align-items:center; text-decoration:none; } .row:hover { background:var(--soft); } .row strong { display:flex; justify-content:space-between; gap:10px; font-size:17px; } .row b { color:var(--blue); white-space:nowrap; font-variant-numeric:tabular-nums; } .row small { display:block; color:var(--sub); font-size:14px; line-height:1.5; }
+  .track { position:relative; height:34px; border-radius:4px; background:var(--soft); } .row:hover .track { background:#e9ebf2; } .track i { position:absolute; top:5px; height:24px; min-width:7px; border-radius:4px; background:var(--blue); } .track i.pre { background:var(--yellow); } .track i.fix { background:#ffab91; } .track u { position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--red); }
+  .key { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:14px; font-size:14px; color:var(--sub); } .key span::before { content:""; display:inline-block; width:13px; height:13px; margin-right:7px; border-radius:3px; vertical-align:-2px; background:var(--k); }
+  #past .row { grid-template-columns:250px minmax(0,1fr); align-items:start; } #past { border-top:2px solid var(--ink); margin-top:16px; }
+  @media (max-width:720px) { .axis,.row,#past .row { grid-template-columns:minmax(0,1fr); gap:10px; } .axis div { grid-column:1; } .track { height:20px; } .track i { top:3px; height:14px; } }
+</style>
+</head>
+<body>
+<header class="top-bar"><a class="brand" href="/"><img src="/assets/icon.svg" alt=""><span id="site">대구경북 수강신청 길잡이</span></a><a href="/">막힌 곳 찾기</a><a href="/board">게시판</a><div id="account"></div></header>
+<div class="band head"><div><h1>우리 학교 수강신청,<br>며칠 남았을까요?</h1><p>학교를 누르면 막혔을 때의 해결 방법까지 볼 수 있습니다.</p></div><button class="btn" id="share">일정 공유</button></div>
+<main class="band">
+  <section><h2>다가오는 일정</h2><p class="note">학교 사정에 따라 바뀔 수 있습니다. 시작 시각은 학사공지에서 확인하세요.</p>
+    <div class="key"><span style="--k:#ffd43b">수강꾸러미·장바구니</span><span style="--k:#1b3fc4">수강신청</span><span style="--k:#ffab91">확인·변경</span><span style="--k:#b3261e">오늘</span></div>
+    <div class="axis" aria-hidden="true"><div id="axis"></div></div><div id="next"></div></section>
+  <section id="pastBox"><h2>새 일정을 기다리는 학교</h2><p class="note">아래 날짜는 지난 학기 일정입니다. 올해 날짜가 아니니 시기를 짐작하는 데만 참고하세요.</p><div id="past"></div></section>
+</main>
+<script type="module" src="/assets/schedule.js"></script>
+</body>
+</html>

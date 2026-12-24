@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sugang": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PROJECT_DIR:-.}", "sugang-mcp"]
+    }
+  }
+}

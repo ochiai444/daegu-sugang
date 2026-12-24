@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 안내</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .head { background:var(--blue); color:#fff; padding-block:40px; } h1 { font-size:34px; line-height:1.25; font-weight:800; margin-top:10px; } main { max-width:760px; } h2 { font-size:21px; margin:34px 0 8px; } h2:first-child { margin-top:0; } main.band { padding-block:40px; margin-left:max(0px,calc((100vw - 1200px)/2)); padding-left:16px; } ul { margin:0; padding-left:20px; } .btn { margin-top:14px; }
+</style>
+</head>
+<body>
+<header class="band head"><a href="/">수강신청 길잡이로 돌아가기</a><h1>개인정보 안내</h1></header>
+<main class="band">
+  <h2>저장하는 내용</h2>
+  <ul><li>챗봇에 적은 질문과 답변, 선택한 학교</li><li>제보한 내용과 운영자의 답변</li><li>가입한 회원의 대학, 알아볼 수 없게 바꾼 학번, 암호화한 비밀번호, 자동으로 만든 별명. 학번 원문은 저장하지 않습니다.</li><li>학교 이메일 인증 여부와 알아볼 수 없게 바꾼 이메일. 이메일 주소는 인증번호를 보낼 때만 메일 서비스로 전달하고 저장하지 않습니다.</li><li>회원이 쓴 글과 댓글, 신고한 내용. 글과 댓글은 누구나 볼 수 있습니다.</li><li>답변이 해결에 도움이 됐는지에 대한 응답. 누가 눌렀는지는 저장하지 않습니다.</li><li>이 브라우저를 구분하는 임의의 번호. 이름이나 계정과 연결되지 않습니다.</li></ul>
+  <p>학번, 전화번호, 이메일처럼 보이는 내용은 저장하기 전에 자동으로 가립니다. 완벽하지 않으므로 개인정보는 적지 마세요. 학교 선택과 상황 검색은 저장하지 않습니다.</p>
+  <p>운영자에게는 제보와 신고의 건수, 학교 이름만 메일로 알립니다. 내용은 메일에 넣지 않습니다.</p>
+  <h2>외부로 보내는 내용</h2>
+  <p>챗봇에 질문하면 가린 질문과 최근 대화가 답변을 만들기 위해 미국 Anthropic의 Claude API로 전송됩니다. Anthropic은 이 내용을 30일간 보관합니다. 챗봇을 쓰지 않으면 전송되지 않습니다.</p>
+  <h2>보관 기간</h2>
+  <p>챗봇 대화 내용은 30일, 제보는 90일 뒤에 자동으로 지웁니다. 사용량과 비용 숫자는 통계로 남깁니다. 접속 횟수를 제한하기 위해 알아볼 수 없게 바꾼 IP 주소를 최대 이틀 동안 사용하며, 서버 접속 기록에도 IP 주소가 남을 수 있습니다.</p>
+  <p>회원 정보와 글은 탈퇴할 때까지 보관하고, 탈퇴하면 바로 지웁니다. 로그인은 180일 동안 유지되며 이를 위해 쿠키를 하나 사용합니다.</p>
+  <h2>바로 지우기</h2>
+  <p>이 브라우저에서 남긴 대화와 제보를 지금 지울 수 있습니다. 회원 정보와 글은 로그인한 뒤 화면 위의 별명을 눌러 탈퇴하면 지워집니다. 되돌릴 수 없고, 이미 Claude API로 전송된 내용은 Anthropic의 보관 기간을 따릅니다.</p>
+  <button class="btn" id="forget">대화와 제보 지우기</button> <p id="msg" role="status"></p>
+  <h2>문의</h2>
+  <p><a href="/#report">정보 제보</a>에서 '기타'를 골라 보내주세요.</p>
+</main>
+<script type="module" src="/assets/privacy.js"></script>
+</body>
+</html>

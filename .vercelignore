@@ -1,0 +1,13 @@
+# 비밀값과 내 PC의 DB는 절대 올리지 않는다
+.env
+.env.*
+data/*.db*
+data/secret.key
+.venv
+.git
+.claude
+.mcp.json
+.pytest_cache
+__pycache__
+eval/results
+tests

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.vercel
+# 실제 민원 기록과 대화 로그는 커밋하지 않는다
+data/*
+!data/school_rules.csv
+!data/schools.json
+!data/schedules.csv
+!data/tools.json
+!data/past_schedules.csv
+eval/results/

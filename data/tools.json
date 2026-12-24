@@ -1,0 +1,743 @@
+{
+ "common": [
+  {
+   "when": "전날",
+   "text": "수강신청 사이트에 미리 로그인해 비밀번호를 확인했다"
+  },
+  {
+   "when": "전날",
+   "text": "내 신청 날짜와 시작 시각을 학사공지에서 확인했다"
+  },
+  {
+   "when": "전날",
+   "text": "담을 과목의 과목번호와 분반을 적어 두었다"
+  },
+  {
+   "when": "전날",
+   "text": "과목끼리 시간이 겹치지 않는지 확인했다"
+  },
+  {
+   "when": "전날",
+   "text": "자리가 없을 때 담을 대체 과목을 2개 이상 정했다"
+  },
+  {
+   "when": "당일",
+   "text": "시작 10분 전에 인터넷 연결을 확인하고 로그인했다"
+  },
+  {
+   "when": "끝난 뒤",
+   "text": "신청 내역을 조회해 과목, 분반, 학점을 확인했다"
+  }
+ ],
+ "schools": {
+  "cu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "졸업학점 120학점",
+      "max": 17
+     },
+     {
+      "name": "졸업학점 130학점",
+      "max": 19
+     },
+     {
+      "name": "졸업학점 140학점",
+      "max": 20
+     },
+     {
+      "name": "졸업학점 160학점",
+      "max": 23
+     },
+     {
+      "name": "졸업학점 160학점 (5년제)",
+      "max": 18
+     }
+    ],
+    "bonus": {
+     "gpa": 4.0,
+     "add": 3
+    },
+    "penalty": {
+     "gpa": 1.5,
+     "minus": 3,
+     "text": "학사경고: 3학점이 줄어듭니다. 지도교수 학업상담과 학생상담센터 프로그램에 참여하면 줄지 않습니다."
+    },
+    "note": "복수전공 추가학점은 복수전공 과목으로만 쓸 수 있고, 성적우수와 겹쳐도 합해서 3학점입니다. 남은 학점이 2학점 이하면 이월됩니다.",
+    "source": "https://www.cu.ac.kr/life/academic/lesson"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "수강꾸러미 결과를 확인했다. 정원을 넘긴 과목은 자동 신청되지 않는다",
+     "source": "https://www.cu.ac.kr/life/academic/lesson"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "수강확인서조회에서 분반과 재수강 여부를 확인했다",
+     "source": "https://www.cu.ac.kr/life/academic/lesson"
+    }
+   ]
+  },
+  "knu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "졸업학점 125학점",
+      "max": 17
+     },
+     {
+      "name": "졸업학점 130학점",
+      "max": 18
+     },
+     {
+      "name": "졸업학점 133학점",
+      "max": 20
+     },
+     {
+      "name": "졸업학점 140학점",
+      "max": 20
+     },
+     {
+      "name": "졸업학점 150학점",
+      "max": 21
+     },
+     {
+      "name": "의학·치의학·수의학과",
+      "max": 23
+     },
+     {
+      "name": "건축학전공 (160학점)",
+      "max": 18
+     }
+    ],
+    "bonus": {
+     "gpa": 3.7,
+     "add": 3,
+     "cap": 24
+    },
+    "note": "졸업 최종학기이거나 직전 학기에 가능 학점보다 적게 들었어도 3학점까지 더 신청할 수 있습니다. 2027학년도 1학기부터 복수·융합·연계전공 이수 학생은 20학점으로 바뀔 예정입니다.",
+    "source": "https://www.knu.ac.kr/wbbs/wbbs/contents/index.action?menu_url=edu%2Facademic03_03_02&menu_idx=44"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "재이수할 과목에 이전 수강 연도와 학기가 표시되는지 확인했다",
+     "source": "https://www.knu.ac.kr/wbbs/wbbs/contents/index.action?menu_url=edu%2Facademic03_03_02&menu_idx=44"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "통합정보시스템의 수강신청과목조회에서 확인했다",
+     "source": "https://www.knu.ac.kr/wbbs/wbbs/contents/index.action?menu_url=edu%2Facademic03_03_02&menu_idx=44"
+    }
+   ]
+  },
+  "yu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "대부분의 학과 (2022학년도 이후 입학)",
+      "max": 17,
+      "min_earned": 15
+     },
+     {
+      "name": "사범대학·건축학전공 (2022학년도 이후 입학)",
+      "max": 18,
+      "min_earned": 16
+     },
+     {
+      "name": "약학대학 (2022학년도 이후 입학)",
+      "max": 21,
+      "bonus": false
+     },
+     {
+      "name": "의예과",
+      "max": 24,
+      "bonus": false
+     },
+     {
+      "name": "대부분의 학과 (2018~2021학년도 입학)",
+      "max": 19,
+      "min_earned": 16
+     },
+     {
+      "name": "사범대학·군사학과 (2018~2021학년도 입학)",
+      "max": 21,
+      "min_earned": 18
+     }
+    ],
+    "bonus": {
+     "gpa": 3.75,
+     "add": 3,
+     "no_f": true
+    },
+    "note": "직전 학기에 남긴 학점을 최대 3학점까지 쓰는 세이브제도 있지만 성적우수 추가학점과 함께 쓸 수 없습니다. 2017학년도 이전 입학자는 수강안내의 표를 확인해 주세요.",
+    "source": "https://sugang.yu.ac.kr/down/2026-1_sugang.pdf"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "URP에서 내 예정학년과 신청 날짜를 확인했다",
+     "source": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=231118467"
+    },
+    {
+     "when": "전날",
+     "text": "수강지도 대상자라면 수강지도를 받았다",
+     "source": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=231118467"
+    },
+    {
+     "when": "전날",
+     "text": "수강꾸러미 결과를 확인했다",
+     "source": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=231118467"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "URP의 수강신청내역조회에서 확인했다",
+     "source": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=231118467"
+    }
+   ]
+  },
+  "kmu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "일반학과",
+      "max": 18
+     },
+     {
+      "name": "사범대학·간호학과",
+      "max": 20
+     },
+     {
+      "name": "건축학과",
+      "max": 20,
+      "bonus": false
+     },
+     {
+      "name": "의예과",
+      "max": 21,
+      "bonus": false
+     },
+     {
+      "name": "의학과·약학과·제약학과",
+      "max": 24,
+      "bonus": false
+     }
+    ],
+    "bonus": {
+     "gpa": 4.25,
+     "add": 3
+    },
+    "note": "일반학과는 학년당 34학점, 사범대학·간호학과·건축학과는 36학점까지입니다.",
+    "source": "https://www.kmu.ac.kr/programs/common/com_cmsContents.jsp?cmd=2&parm_bod_uid=261523&mnu_uid=144"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "정원이 찬 과목은 지우면 3~10분 뒤에야 다시 신청할 수 있다는 것을 안다",
+     "source": "https://www.kmu.ac.kr/programs/common/com_cmsContents.jsp?cmd=2&parm_bod_uid=261523&mnu_uid=144"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "EDWARD의 수강확인서출력에서 확인했다",
+     "source": "https://www.kmu.ac.kr/programs/common/com_cmsContents.jsp?cmd=2&parm_bod_uid=261523&mnu_uid=144"
+    }
+   ]
+  },
+  "daegu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "일반학과 (2007학년도 이후 입학)",
+      "max": 19
+     },
+     {
+      "name": "사범대·법학부 (2007학년도 이후 입학)",
+      "max": 21
+     },
+     {
+      "name": "일반학과 (2006학년도 이전 입학)",
+      "max": 21
+     },
+     {
+      "name": "사범대·법학부·물리치료학과 (2006학년도 이전 입학)",
+      "max": 23
+     }
+    ],
+    "bonus": {
+     "gpa": 4.2,
+     "add": 3,
+     "min_earned": 16,
+     "no_f": true
+    },
+    "penalty": {
+     "minus": 3,
+     "text": "학사경고: 3학점이 줄어듭니다. 지도교수 상담과 학습법 프로그램에 참여하면 줄지 않습니다."
+    },
+    "note": "연간 한도도 있습니다. 2007학년도 이후 입학자는 일반학과 36학점, 사범대와 법학부 39학점입니다.",
+    "source": "https://www.daegu.ac.kr/page/106"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "정원이 찬 과목은 수강변경 기간에 온라인 수강허가를 신청해야 한다는 것을 안다",
+     "source": "https://law.daegu.ac.kr/article/table_01/detail/164226"
+    }
+   ]
+  },
+  "kiu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "일반학과 (졸업학점 120학점)",
+      "max": 17
+     },
+     {
+      "name": "간호학과",
+      "max": 19
+     },
+     {
+      "name": "건축학 (5년제)",
+      "max": 19
+     }
+    ],
+    "bonus": {
+     "gpa": 4.2,
+     "add": 3,
+     "min_earned": 15,
+     "no_f": true
+    },
+    "penalty": {
+     "gpa": 1.5,
+     "minus": 3,
+     "text": "학사경고: 3학점이 줄어듭니다. 전담지도교수 상담과 학습지원프로그램을 모두 마치면 줄지 않습니다."
+    },
+    "note": "연간 한도는 일반학과 33학점, 간호학과와 건축학 36학점입니다.",
+    "source": "https://www.kiu.ac.kr/intro/sugang_sangse_20260209.htm"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "KIU포털에서 수강꾸러미 승인·탈락 결과를 확인했다",
+     "source": "https://www.kiu.ac.kr/intro/sugang_sangse_20260209.htm"
+    },
+    {
+     "when": "전날",
+     "text": "다른 학과나 학년 과목이 열리는 날짜를 확인했다",
+     "source": "https://www.kiu.ac.kr/intro/sugang_sangse_20260209.htm"
+    }
+   ]
+  },
+  "dhu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "일반학과",
+      "max": 19
+     },
+     {
+      "name": "한의예과",
+      "max": 23
+     },
+     {
+      "name": "한의학·간호·물리치료·임상병리·중등특수교육과",
+      "max": 24
+     },
+     {
+      "name": "한방식품조리영양학부·한약개발학전공·한약자원학과·한약재약리학과",
+      "max": 21
+     }
+    ],
+    "bonus": {
+     "gpa": 4.0,
+     "add": 3
+    },
+    "note": "추가 신청이 되지 않는 예외 학과가 있으니 학사운영팀에 확인해 주세요. 일반학과의 연간 한도는 34학점입니다.",
+    "source": "https://www.dhu.ac.kr/pages/sub.htm?nav_code=dhu1572831726"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "캠퍼스가 다른 수업 사이에 1시간 이상 여유가 있는지 확인했다",
+     "source": "https://www.dhu.ac.kr/pages/sub.htm?nav_code=dhu1574335880&mode=view&idx=1501173"
+    },
+    {
+     "when": "전날",
+     "text": "신청 후에는 임의로 바꾸기 어려우니 시간표를 확정했다",
+     "source": "https://www.dhu.ac.kr/pages/sub.htm?nav_code=dhu1574335880&mode=view&idx=1501173"
+    }
+   ]
+  },
+  "kumoh": {
+   "credits": {
+    "groups": [
+     {
+      "name": "일반",
+      "max": 18
+     },
+     {
+      "name": "복수·부·융합전공, 학·석사연계과정 이수자, 학군사관후보생",
+      "max": 21,
+      "bonus": false
+     }
+    ],
+    "bonus": {
+     "gpa": 4.3,
+     "add": 3
+    },
+    "note": "학교 FAQ에는 평점 4.30 이상이면 24학점까지라고 적혀 있어 안내가 서로 다릅니다. 여기서는 수강신청 안내의 21학점을 따릅니다.",
+    "source": "https://www.kumoh.ac.kr/ko/sub02_03_03_04.do"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "지도교수의 수강지도 승인을 받았다. 승인이 없으면 로그인할 수 없다",
+     "source": "https://www.kumoh.ac.kr/ko/sub02_03_03_04.do"
+    },
+    {
+     "when": "전날",
+     "text": "브라우저의 쿠키와 캐시를 지웠다",
+     "source": "https://www.kumoh.ac.kr/ko/sub02_03_03_04.do"
+    },
+    {
+     "when": "전날",
+     "text": "선수과목을 F 없이 이수했는지 확인했다",
+     "source": "https://www.kumoh.ac.kr/ko/sub02_03_03_04.do"
+    }
+   ]
+  },
+  "gknu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "졸업학점 120학점, 1~3학년",
+      "max": 15
+     },
+     {
+      "name": "졸업학점 130학점, 1학년",
+      "max": 19
+     },
+     {
+      "name": "졸업학점 130학점, 2~3학년",
+      "max": 20
+     },
+     {
+      "name": "졸업학점 140학점, 1~3학년",
+      "max": 21
+     },
+     {
+      "name": "졸업학점 150학점, 1~3학년",
+      "max": 23
+     }
+    ],
+    "bonus": {
+     "gpa": 4.0,
+     "add": 3
+    },
+    "penalty": {
+     "to": 18,
+     "text": "성적경고: 상담이나 지정 프로그램에 참여하지 않으면 최대 18학점입니다."
+    },
+    "note": "공학교육인증 프로그램 학과는 이보다 높을 수 있습니다. 4학년의 최대 학점은 안내에 없습니다.",
+    "source": "https://www.gknu.ac.kr/main/html.do?menu_idx=134"
+   },
+   "checklist": [
+    {
+     "when": "끝난 뒤",
+     "text": "신청 내역을 출력해 지도교수의 확인을 받았다",
+     "source": "https://www.gknu.ac.kr/main/html.do?menu_idx=134"
+    }
+   ]
+  },
+  "handong": {
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "정원이 찬 과목은 대기신청 허락을 받은 뒤 다시 직접 신청해야 한다는 것을 안다",
+     "source": "https://www.handong.edu/kor/camplife/inform/school/class-grade/"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "HISNet의 수강내역조회에서 확인했다",
+     "source": "https://www.handong.edu/kor/camplife/inform/school/class-grade/"
+    }
+   ]
+  },
+  "postech": {
+   "credits": {
+    "groups": [
+     {
+      "name": "2011학번 이후",
+      "max": 22
+     },
+     {
+      "name": "2009~2010학번",
+      "max": 20
+     },
+     {
+      "name": "2000~2008학번",
+      "max": 18
+     }
+    ],
+    "bonus": {
+     "gpa": 3.4,
+     "unlimited": true,
+     "no_f": true,
+     "text": "평점 3.4 이상이고 F가 없으면 지도교수 승인을 받아 제한 없이 신청할 수 있습니다."
+    },
+    "penalty": {
+     "to": 15,
+     "text": "학사경고: 15학점까지입니다. 지도교수 승인이 있으면 20학점까지 신청할 수 있습니다."
+    },
+    "note": "",
+    "source": "https://www.postech.ac.kr/app/board/regulations/pdf/reg_3078.do"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "필수 선수과목을 이수했는지 확인했다",
+     "source": "https://www.postech.ac.kr/app/board/regulations/pdf/reg_3078.do"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "지도교수 승인까지 받았다",
+     "source": "https://www.postech.ac.kr/app/board/regulations/pdf/reg_3078.do"
+    }
+   ]
+  },
+  "dgist": {
+   "credits": {
+    "groups": [
+     {
+      "name": "2020학번 이후",
+      "max": 21
+     },
+     {
+      "name": "2014~2019학번",
+      "max": 23
+     }
+    ],
+    "note": "이를 넘겨 신청하려면 학기당 신청기준학점 초과신청원을 학사팀에 제출합니다.",
+    "source": "https://www.dgist.ac.kr/kor/sub05_01_02_01.do"
+   }
+  },
+  "wise": {
+   "credits": {
+    "groups": [
+     {
+      "name": "일반학과",
+      "max": 18
+     },
+     {
+      "name": "한의(예)학과·의(예)학과",
+      "max": 24,
+      "min_earned": 20
+     },
+     {
+      "name": "ROTC 이수생",
+      "max": 21,
+      "bonus": false
+     }
+    ],
+    "bonus": {
+     "gpa": 4.0,
+     "add": 3,
+     "min_earned": 15
+    },
+    "note": "편입생과 교직 복수전공 이수자 등도 3학점까지 더 신청할 수 있지만 겹쳐서 적용되지 않습니다.",
+    "source": "https://web.dongguk.ac.kr/resources/files/course/2026/01.pdf"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "nDRIMS에서 가진급학년과 내 신청일을 확인했다",
+     "source": "https://web.dongguk.ac.kr/resources/files/course/2026/01.pdf"
+    },
+    {
+     "when": "전날",
+     "text": "복학생이라면 복학 승인이 끝났는지 확인했다",
+     "source": "https://web.dongguk.ac.kr/resources/files/course/2026/01.pdf"
+    },
+    {
+     "when": "당일",
+     "text": "희망강의에 담은 과목도 다시 신청해야 한다는 것을 안다",
+     "source": "https://web.dongguk.ac.kr/resources/files/course/2026/01.pdf"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "대기 과목은 매일 초기화되므로 다음 날 다시 대기 신청했다",
+     "source": "https://web.dongguk.ac.kr/resources/files/course/2026/01.pdf"
+    }
+   ]
+  },
+  "dyu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "일반학과",
+      "max": 19
+     },
+     {
+      "name": "간호학과",
+      "max": 20
+     }
+    ],
+    "note": "연간 한도는 일반학과 34학점, 간호학과 36학점, 편입생 38학점입니다.",
+    "source": "https://www.dyu.ac.kr/college-life/rule/study-regulations/"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "선수과목이 있는 과목은 먼저 이수했는지 확인했다",
+     "source": "https://www.dyu.ac.kr/college-life/rule/study-regulations/"
+    }
+   ]
+  },
+  "ikw": {
+   "credits": {
+    "groups": [
+     {
+      "name": "전체 학과",
+      "max": 22
+     }
+    ],
+    "bonus": {
+     "gpa": 4.0,
+     "add": 2,
+     "min_earned": 15,
+     "no_f": true
+    },
+    "penalty": {
+     "to": 15,
+     "text": "학사경고: 지도교수 상담 후 15학점까지입니다. 지원 프로그램을 이수하면 18학점까지 신청할 수 있습니다."
+    },
+    "note": "24학점까지 신청하면 계절학기를 신청할 수 없습니다. 2025학년도 1학기 안내가 기준입니다.",
+    "source": "https://www.ikw.ac.kr/jfile/readFile.tc?fileId=JF00000069075&fileSeq=1"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "학사경고를 받았다면 지도교수 상담을 마쳤다",
+     "source": "https://www.ikw.ac.kr/jfile/readFile.tc?fileId=JF00000069075&fileSeq=1"
+    },
+    {
+     "when": "당일",
+     "text": "우선 배정된 과목은 지우면 다시 못 담을 수 있으니 함부로 지우지 않는다",
+     "source": "https://www.ikw.ac.kr/jfile/readFile.tc?fileId=JF00000069075&fileSeq=1"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "수강신청내역조회에서 확인했다",
+     "source": "https://www.ikw.ac.kr/page/2583/1702.tc"
+    }
+   ]
+  },
+  "uu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "일반학과 (2023학번 이후)",
+      "max": 17
+     },
+     {
+      "name": "유아교육·특수교육·간호·물리치료 (2023학번 이후)",
+      "max": 18
+     }
+    ],
+    "note": "직전 학기에 남긴 학점을 3학점까지 이월해 일반학과는 20학점, 유아교육과 등은 21학점까지 신청할 수 있습니다. 성적우수 추가학점도 있지만 몇 학점인지는 확인하지 못했습니다.",
+    "source": "https://www.uu.ac.kr/home/uu_notice_02/%EC%88%98%EA%B0%95%EC%8B%A0%EC%B2%AD-%ED%95%99%EC%A0%90%EC%9D%B4%EC%9B%94%EC%A0%9C-%EC%95%88%EB%82%B4-2023%ED%95%99%EB%B2%88-%EB%B6%80%ED%84%B0-%EC%A0%81%EC%9A%A9/"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "수업평가를 했다. 하지 않으면 신청이 늦게 열릴 수 있다",
+     "source": "https://www.uu.ac.kr/home/uu_notice_02/2026%ED%95%99%EB%85%84%EB%8F%84-1%ED%95%99%EA%B8%B0-%EC%88%98%EA%B0%95%EC%8B%A0%EC%B2%AD-%EC%8B%A4%EC%8B%9C-%EB%B0%8F-%EC%A2%85%ED%95%A9%EA%B0%95%EC%9D%98%EC%8B%9C%EA%B0%84%ED%91%9C-%EC%95%88%EB%82%B4/"
+    },
+    {
+     "when": "당일",
+     "text": "컴퓨터와 휴대폰 중 한 곳에서만 로그인한다",
+     "source": "https://www.uu.ac.kr/home/uu_notice_02/2026%ED%95%99%EB%85%84%EB%8F%84-1%ED%95%99%EA%B8%B0-%EC%88%98%EA%B0%95%EC%8B%A0%EC%B2%AD-%EC%8B%A4%EC%8B%9C-%EB%B0%8F-%EC%A2%85%ED%95%A9%EA%B0%95%EC%9D%98%EC%8B%9C%EA%B0%84%ED%91%9C-%EC%95%88%EB%82%B4/"
+    },
+    {
+     "when": "끝난 뒤",
+     "text": "예비수강신청과 별개로 본 수강신청을 마쳤다",
+     "source": "https://www.uu.ac.kr/home/uu_notice_02/2026%ED%95%99%EB%85%84%EB%8F%84-1%ED%95%99%EA%B8%B0-%EC%88%98%EA%B0%95%EC%8B%A0%EC%B2%AD-%EC%8B%A4%EC%8B%9C-%EB%B0%8F-%EC%A2%85%ED%95%A9%EA%B0%95%EC%9D%98%EC%8B%9C%EA%B0%84%ED%91%9C-%EC%95%88%EB%82%B4/"
+    }
+   ]
+  },
+  "sgu": {
+   "credits": {
+    "groups": [
+     {
+      "name": "전체 학과",
+      "max": 18
+     }
+    ],
+    "bonus": {
+     "gpa": 4.0,
+     "add": 3,
+     "min_earned": 18
+    },
+    "note": "",
+    "source": "https://sgu.ac.kr/campus-life/course-registration"
+   },
+   "checklist": [
+    {
+     "when": "끝난 뒤",
+     "text": "하루가 지난 뒤 수강 신청 확인원에서 시간중복, 재수강, 폐강을 확인하고 인쇄했다",
+     "source": "https://sgu.ac.kr/campus-life/course-registration"
+    }
+   ]
+  },
+  "daeshin": {
+   "credits": {
+    "groups": [
+     {
+      "name": "2017학번 이후",
+      "max": 18
+     },
+     {
+      "name": "2013~2016학번",
+      "max": 20
+     },
+     {
+      "name": "2012학번 이전",
+      "max": 22
+     }
+    ],
+    "note": "총 평균평점이 3.5 이상이면 22학점까지 신청할 수 있습니다. 직전 학기가 아니라 전체 평균 기준입니다.",
+    "source": "https://www.daeshin.ac.kr/upfile/board/075/%EC%88%98%EA%B0%95%EC%95%88%EB%82%B4%EC%84%9C%20%ED%95%99%EB%B6%80%202025-2_1024.pdf"
+   },
+   "checklist": [
+    {
+     "when": "끝난 뒤",
+     "text": "재이수 과목이 있다면 재이수신청서를 교무과에 냈다",
+     "source": "https://www.daeshin.ac.kr/upfile/board/075/%EC%88%98%EA%B0%95%EC%95%88%EB%82%B4%EC%84%9C%20%ED%95%99%EB%B6%80%202025-2_1024.pdf"
+    }
+   ]
+  },
+  "dgau": {
+   "credits": {
+    "groups": [
+     {
+      "name": "전체 학과",
+      "max": 18
+     }
+    ],
+    "bonus": {
+     "gpa": 4.3,
+     "add": 2
+    },
+    "note": "",
+    "source": "https://dgau.ac.kr/content/4123"
+   },
+   "checklist": [
+    {
+     "when": "전날",
+     "text": "다시 들을 과목은 성적포기신청이 먼저 필요한지 확인했다",
+     "source": "https://www.dgau.ac.kr/notice_aff/215"
+    }
+   ]
+  }
+ }
+}
