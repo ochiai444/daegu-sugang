@@ -47,7 +47,12 @@
   #mine { margin-top:26px; } #mine div { padding:12px 0; border-top:1px solid #4a5270; } #mine p { margin-top:6px; color:#c6cbdc; }
   footer.band { background:var(--soft); padding-block:30px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 32px; font-size:14.5px; color:var(--sub); } footer a { padding:8px 0; }
 
-  #fab { position:fixed; right:max(18px,env(safe-area-inset-right)); bottom:18px; z-index:6; min-height:56px; padding:0 24px; border-radius:28px; background:var(--ink); box-shadow:0 0 0 3px #fff; }
+  #fab { position:fixed; right:max(14px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom)); z-index:6; width:92px; padding:0; border:0; border-radius:20px; background:none; transition:transform .15s; } #fab:hover { transform:translateY(-4px); } #fab:active { transform:scale(.95); }
+  #fab svg { display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff) drop-shadow(0 3px 4px #141a2e59); }
+  #fab .arm { transform-origin:69px 82px; } #fab .eyes { transform-origin:48px 45px; }
+  @media (max-width:640px) { #fab { width:74px; } }
+  @media (prefers-reduced-motion:no-preference) { #fab .arm { animation:wave .45s 1s 4 alternate ease-in-out; } #fab:hover .arm { animation:wave .3s infinite alternate ease-in-out; } #fab .eyes { animation:blink 4.5s infinite; } }
+  @keyframes wave { to { transform:rotate(-22deg); } } @keyframes blink { 0%,95%,100% { transform:none; } 97.5% { transform:scaleY(.1); } }
   #chat { position:fixed; inset:0 0 0 auto; width:min(460px,100vw); height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; color:var(--ink); } #chat::backdrop { background:#141a2e80; }
   .chat { height:100%; display:flex; flex-direction:column; } .chat > div:first-child { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 14px 14px 20px; background:var(--blue); color:#fff; } .chat h2 { font-size:19px; } .chat h2 + p { font-size:14px; color:#dfe5ff; }
   .close { min-width:52px; min-height:44px; border:0; border-radius:8px; background:var(--deep); color:#fff; }
@@ -99,7 +104,17 @@
 </section>
 </main>
 <footer class="band"><span>학교 공식 사이트가 아닙니다. 규정은 바뀔 수 있으니 신청 전에 출처와 최신 학사공지를 확인하세요.</span><span><a href="/privacy">개인정보 안내</a>&nbsp;&nbsp; <a href="/admin">운영자</a></span></footer>
-<button class="btn" id="fab" hidden>챗봇에게 묻기</button>
+<button type="button" id="fab" aria-label="챗봇에게 묻기" hidden><svg viewBox="0 0 96 106" aria-hidden="true">
+  <path d="M48 22V11" stroke="#12298a" stroke-width="4"/><circle cx="48" cy="8" r="6" fill="#ffd43b"/>
+  <path d="M31 81 19 90" stroke="#1b3fc4" stroke-width="8" stroke-linecap="round"/><circle cx="18" cy="91" r="5.5" fill="#ffd43b"/>
+  <g class="arm"><path d="M67 82 81 75" stroke="#1b3fc4" stroke-width="8" stroke-linecap="round"/><circle cx="83" cy="74" r="5.5" fill="#ffd43b"/></g>
+  <rect x="35" y="93" width="11" height="12" rx="5" fill="#12298a"/><rect x="50" y="93" width="11" height="12" rx="5" fill="#12298a"/>
+  <rect x="29" y="68" width="38" height="31" rx="14" fill="#1b3fc4"/><path d="M48 91c-9-6-7-12-3.5-12 2 0 3 1.3 3.5 2.3.5-1 1.5-2.3 3.5-2.3 3.5 0 5.5 6-3.5 12Z" fill="#ffc9de"/>
+  <rect x="5" y="36" width="14" height="20" rx="6" fill="#ffd43b"/><rect x="77" y="36" width="14" height="20" rx="6" fill="#ffd43b"/>
+  <rect x="11" y="20" width="74" height="52" rx="23" fill="#4f74ff"/><rect x="19" y="28" width="58" height="36" rx="16" fill="#141a2e"/>
+  <g class="eyes" fill="#fff"><ellipse cx="36" cy="44" rx="5" ry="6.5"/><ellipse cx="60" cy="44" rx="5" ry="6.5"/></g>
+  <path d="M43 52q5 5 10 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="53" r="3.5" fill="#ff8fb3"/><circle cx="68" cy="53" r="3.5" fill="#ff8fb3"/>
+</svg></button>
 <dialog id="chat" aria-labelledby="chatTitle"><div class="chat">
   <div><div><h2 id="chatTitle">챗봇</h2><p>질문은 <span id="ai">AI 서비스</span>로 전송됩니다. <a href="/privacy" target="_blank" rel="noopener">안내</a></p></div><button class="close" id="close">닫기</button></div>
   <div id="log" aria-live="polite"></div>
