@@ -52,8 +52,8 @@ def check_password(password: str, stored: str) -> bool:
 
 
 def weak_password(password: str, number: str) -> str | None:
-    if len(password) < 6:
-        return "비밀번호는 6자 이상이어야 합니다."
+    if len(password) < 8:
+        return "비밀번호는 8자 이상이어야 합니다."
     if password in number or number in password or len(set(password)) < 3 or password in "01234567890123456789":
         return "학번이나 연속된 숫자처럼 추측하기 쉬운 비밀번호는 쓸 수 없습니다."
     return None

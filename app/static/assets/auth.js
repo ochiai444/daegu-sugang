@@ -25,8 +25,9 @@ export function openLogin(schoolId) {
   const form = el('form', {}, title,
     field('대학교', {id: 'aSchool', options: true}),
     field('학번', {id: 'aNumber', required: true, inputMode: 'numeric', pattern: '[A-Za-z0-9]{5,12}', title: '학번 5~12자리', autocomplete: 'username'}),
-    field('이 사이트 비밀번호 (6자 이상)', {id: 'aPassword', type: 'password', required: true, maxLength: 100, autocomplete: 'current-password'}),
-    again, el('p', {className: 'note', textContent: '학교 포털 비밀번호는 입력하지 마세요. 학번은 알아볼 수 없게 바꿔 저장하고 다른 사람에게 보이지 않습니다.'}), msg, send);
+    field('이 사이트 비밀번호 (8자 이상)', {id: 'aPassword', type: 'password', required: true, maxLength: 100, autocomplete: 'current-password'}),
+    again, el('p', {className: 'note', textContent: '학교 포털 비밀번호는 입력하지 마세요. 학번은 알아볼 수 없게 바꿔 저장하고 다른 사람에게 보이지 않습니다.'}),
+    verification ? el('p', {className: 'note', textContent: '가입한 뒤 학교 이메일로 인증하면 게시판에 글을 쓸 수 있습니다.'}) : '', msg, send);
   form.onsubmit = async e => {
     e.preventDefault(); send.disabled = true; msg.textContent = '';
     try {
@@ -66,7 +67,7 @@ export function openVerify() {
 function openReset(schoolId, number) {
   twoStep('비밀번호 다시 정하기', el('p', {className: 'note', textContent: '가입할 때 인증한 학교 이메일로 확인합니다. 아직 인증하지 않은 학번이라면 본인의 학교 이메일로 되찾을 수 있습니다.'}),
     [field('대학교', {id: 'rsSchool', options: true}), field('학번', {id: 'rsNumber', required: true, pattern: '[A-Za-z0-9]{5,12}', maxLength: 12}), field('학교 이메일', {id: 'rsEmail', type: 'email', required: true, maxLength: 200})],
-    [codeField(), field('새 비밀번호 (6자 이상)', {id: 'rsPassword', type: 'password', required: true, maxLength: 100, autocomplete: 'new-password'})],
+    [codeField(), field('새 비밀번호 (8자 이상)', {id: 'rsPassword', type: 'password', required: true, maxLength: 100, autocomplete: 'new-password'})],
     () => api('/api/reset/send', {school: $('rsSchool').value, number: $('rsNumber').value.trim(), email: $('rsEmail').value}),
     async () => { await api('/api/reset/confirm', {school: $('rsSchool').value, number: $('rsNumber').value.trim(), code: $('vCode').value, password: $('rsPassword').value}); const s = $('rsSchool').value, n = $('rsNumber').value; openLogin(s); $('aNumber').value = n; $('aPassword').focus(); });
   $('rsSchool').append(el('option', {value: '', textContent: '선택하세요'}), ...schools.map(s => el('option', {value: s.id, textContent: s.name}))); $('rsSchool').value = schoolId; $('rsNumber').value = number;

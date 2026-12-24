@@ -94,9 +94,10 @@ def login(body: LoginIn, request: Request, response: Response):
     if user is None:
         if body.confirm is None:
             guard.signup_limit.check(ip)  # 가입된 학번을 알아내려고 반복 조회하는 것도 막는다
-            return {"status": "new"}
         if weak := accounts.weak_password(body.password, body.number):
-            raise HTTPException(422, weak)
+            raise HTTPException(422, f"처음 쓰는 학번입니다. {weak}")
+        if body.confirm is None:
+            return {"status": "new"}
         if body.confirm != body.password:
             raise HTTPException(422, "두 비밀번호가 다릅니다.")
         guard.signup_limit.check(ip)

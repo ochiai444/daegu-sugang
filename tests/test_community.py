@@ -2,10 +2,10 @@ import json
 
 import pytest
 
-from app import accounts, board, db, guard, service, watch
+from app import accounts, board, db, guard, schools, service, watch
 from tests.test_app import web  # noqa: F401
 
-PW = "tkfkd77"
+PW = "tkfkd-7782"
 
 
 @pytest.fixture
@@ -51,7 +51,17 @@ def test_cookie_flags(web, join):
     assert "httponly" in cookie and "samesite=lax" in cookie
 
 
-@pytest.mark.parametrize("password", ["12345", "123456", "2023123456", "111111"])
+def test_short_password(web, join):
+    # 처음 가입할 때는 첫 단계에서 바로 알려준다
+    r = login(web, password="abc1234")
+    assert r.status_code == 422 and "8자 이상" in r.json()["detail"]
+    # 기준을 올리기 전에 가입한 회원은 짧은 비밀번호로도 로그인할 수 있다
+    school = next(s for s in schools.all_schools() if s["id"] == "knu")
+    accounts.create(school, accounts.number_hash(school, "2023123456"), "abc123")
+    assert login(web, password="abc123").json()["status"] == "ok"
+
+
+@pytest.mark.parametrize("password", ["12345", "abc1234", "12345678", "2023123456", "11111111"])
 def test_weak_passwords(web, join, password):
     assert login(web, password=password, confirm=password).status_code == 422
 
